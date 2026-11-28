@@ -7,3 +7,7 @@ STATUS.md
 QA-LOG.md
 PERF-LOG.md
 .qa/
+
+# 리뷰 (로컬 전용)
+.review/
+code-review/
