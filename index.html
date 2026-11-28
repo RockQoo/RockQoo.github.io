@@ -285,6 +285,12 @@
   .case-head { padding: 16px 20px 14px; background: var(--card-2); border-bottom: 1px solid var(--line); }
   .case-kw { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin-bottom: 6px; }
   .case-t { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .ai-box { border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; background: var(--card); }
+  .ai-box p { font-size: 13.5px; line-height: 1.7; color: var(--ink-2); margin-top: 8px; }
+  .ai-main { background: var(--card-2); border-left: 4px solid var(--accent); margin-bottom: 14px; }
+  .ai-list { margin: 8px 0 0 18px; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+  .ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+  @media (max-width: 640px) { .ai-grid { grid-template-columns: 1fr; } }
   .star { display: block; }
   .star-row { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
   .star-row:first-child { border-top: 0; }
@@ -340,7 +346,7 @@
       letter-spacing: -.02em; border-bottom: 2px solid #1D4ED8;
       padding-bottom: 10px; margin-bottom: 20px;
     }
-    #p-career, #p-projects, #p-cases { break-before: page; }
+    #p-career, #p-projects, #p-cases, #p-ai { break-before: page; }
     :root {
       color-scheme: light;
       --bg: #FFFFFF; --card: #FFFFFF; --card-2: #F8FAFC; --th: #F1F5F9;
@@ -359,7 +365,7 @@
        카드 안의 작은 블록 단위로만 나눔을 피함. 카드 테두리는 쪽 경계에서 자연히 끊김 */
     .proj { border: 0; border-radius: 0; margin-bottom: 30px; }
     .proj-head, .meta-row, .work > li, .result, .det-body li,
-    .case, .axis, .tl-item, .flow, .stat, .arch-step, .stack-row, .co-list li { break-inside: avoid; }
+    .case, .ai-box, .axis, .tl-item, .flow, .stat, .arch-step, .stack-row, .co-list li { break-inside: avoid; }
     /* 담당 범위 박스는 통째로 피하지 않고(제목만 남고 박스가 다음 쪽으로 밀림) 도식(.flow)만 보호 */
     .scope-box { break-inside: auto; }
     .proj-head, .sec-head, h3, h4, .print-doc, .scope-titles, .scope-lead { break-after: avoid; }
@@ -447,6 +453,7 @@
     <button role="tab" id="t-career" aria-controls="p-career" aria-selected="false" data-key="career">경력기술서</button>
     <button role="tab" id="t-projects" aria-controls="p-projects" aria-selected="false" data-key="projects">프로젝트 상세<span class="cnt">5</span></button>
     <button role="tab" id="t-cases" aria-controls="p-cases" aria-selected="false" data-key="cases">문제 해결 사례<span class="cnt">6</span></button>
+    <button role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" data-key="ai">AI 활용</button>
   </div>
 </div>
 
@@ -1089,6 +1096,50 @@
       <div class="star-row"><div class="star-k">결과</div><div class="star-v"><b>길드 재화 검증에 실패해도 개인 재화만 빠지는 일이 없어졌고, 출석 보상이 중복 지급되지 않으며 DB와 서버 메모리 상태도 어긋나지 않습니다.</b></div></div>
     </div>
   </article>
+</section>
+</div>
+
+<!-- ================= AI 활용 ================= -->
+<div role="tabpanel" id="p-ai" aria-labelledby="t-ai" tabindex="0" hidden>
+<div class="print-doc">AI 활용</div>
+<section>
+  <div class="sec-head">
+    <h2>AI 활용</h2>
+    <p class="sec-sub">판단이 필요한 개발에는 AI를 쓰고, 반복 실행되는 자동화는 규칙으로 만들어 실행 비용을 없앱니다.</p>
+  </div>
+
+  <div class="ai-box ai-main">
+    <div class="case-kw">MCP · AI 에이전트 · 직접 구축</div>
+    <h3 class="case-t">로컬 PC에 만든 AI 개발 환경</h3>
+    <ul class="ai-list">
+      <li>Slack, Jira, 소스 코드, 크래시 덤프를 MCP로 AI 에이전트에 연결했습니다.</li>
+      <li>이슈나 라이브 알림이 오면 관련 코드와 덤프를 모아 바로 분석하고 답합니다.</li>
+      <li>콘텐츠 개발도 같은 환경에서 하고, 결과 코드는 직접 만든 흐름 뷰어 <b>review-tool</b>로 검토합니다.</li>
+    </ul>
+  </div>
+
+  <div class="ai-grid">
+    <div class="ai-box">
+      <div class="case-kw">Slack · Jenkins · 규칙 우선</div>
+      <h3 class="case-t">에러 알림 봇</h3>
+      <p>빌드 실패와 에러 알림에 핵심 에러 줄과 변경 커밋을 붙여 Slack으로 보냅니다. 알려진 패턴은 규칙으로 바로 답하고, 처음 보는 에러만 AI가 분석합니다.</p>
+    </div>
+    <div class="ai-box">
+      <div class="case-kw">Jenkins · Rundeck · 안전 규칙</div>
+      <h3 class="case-t">CI/CD 운영 도구</h3>
+      <p>Job 생성과 설정 변경을 처리합니다. 조회만 허용하고, 설정 변경은 승인 문구를 입력해야 적용되며 실패하면 원래대로 돌아갑니다.</p>
+    </div>
+    <div class="ai-box">
+      <div class="case-kw">git log · 재발 패턴</div>
+      <h3 class="case-t">데드락 커밋 분석</h3>
+      <p>4년간의 데드락 관련 커밋 39건을 AI로 분류하고 코드로 직접 확인했습니다. 원인이 특정된 36건 중 11건이 같은 패턴이었습니다.</p>
+    </div>
+    <div class="ai-box">
+      <div class="case-kw">개인 프로젝트 · 교차 검증</div>
+      <h3 class="case-t">다른 모델로 리뷰</h3>
+      <p>Claude로 개발하고 Codex가 읽기 전용으로 리뷰한 뒤, 기본 QA를 통과해야 push합니다. 동의하지 않은 지적은 이유와 함께 기록합니다.</p>
+    </div>
+  </div>
 </section>
 </div>
 
