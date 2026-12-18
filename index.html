@@ -1136,7 +1136,7 @@
     <ul class="ai-list">
       <li>Slack, Jira, 소스 코드, 크래시 덤프를 MCP로 AI 에이전트에 연결했습니다.</li>
       <li>이슈나 라이브 알림이 오면 AI 에이전트가 관련 코드와 덤프를 모아 바로 분석하고 답합니다.</li>
-      <li>콘텐츠 개발도 같은 환경에서 하고, 결과 코드는 직접 만든 흐름 뷰어 <b>review-tool</b>로 검토합니다.</li>
+      <li>콘텐츠 개발도 같은 환경에서 하고, 결과 코드는 직접 만든 흐름 뷰어 <a href="https://github.com/RockQoo/review-tool" target="_blank" rel="noopener">review-tool</a>로 검토합니다.</li>
     </ul>
   </div>
 
@@ -1157,9 +1157,9 @@
       <p>4년간의 데드락 관련 커밋 39건을 AI로 분류하고 코드로 직접 확인했습니다. 원인이 특정된 36건 중 11건이 같은 패턴이었습니다.</p>
     </div>
     <div class="ai-box">
-      <div class="case-kw">개인 프로젝트 · 교차 검증</div>
-      <h3 class="case-t">다른 모델로 리뷰</h3>
-      <p>Claude로 개발하고 Codex가 읽기 전용으로 리뷰한 뒤, 기본 QA를 통과해야 push합니다. Codex 지적 중 동의하지 않은 것은 이유와 함께 기록합니다.</p>
+      <div class="case-kw">개인 프로젝트 · 교차 검증 · 코드 일관성</div>
+      <h3 class="case-t">리뷰와 컨벤션 검사</h3>
+      <p>Claude로 개발하고, 개발 세션이 아닌 Claude와 Codex가 읽기 전용으로 리뷰한 뒤 기본 QA를 통과해야 push합니다. AI가 작업을 끝내기 직전에는 직접 만든 <a href="https://github.com/RockQoo/rule-keeper" target="_blank" rel="noopener">rule-keeper</a>가 C#·C++ 코딩 컨벤션을 검사해, 새로 생긴 위반이 있으면 끝내지 못하게 막고 고치게 합니다.</p>
     </div>
   </div>
 </section>
